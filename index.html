@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROSTARS™ — Design Exploration v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#3B3A6E; --coral:#FF7A59; --green:#4CAF7D;
+  --gold:#F4B740; --sand:#F6F1E7; --ink:#2B2233;
+  --sand-deep:#EFE7D8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--sand);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.55;}
+h1,h2,h3{font-family:'Quicksand',sans-serif;color:var(--indigo);}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+/* header */
+header{padding:56px 0 40px;border-bottom:1.5px solid var(--sand-deep);}
+.head-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.head-row svg{flex:0 0 auto;}
+header h1{font-size:clamp(24px,4vw,34px);font-weight:700;letter-spacing:0.5px;}
+.head-meta{margin-top:10px;font-size:14px;color:#6b6280;}
+.head-meta b{color:var(--indigo);}
+
+/* sections */
+section{padding:56px 0;border-bottom:1.5px solid var(--sand-deep);}
+.eyebrow{font-family:'Quicksand',sans-serif;font-weight:700;font-size:13px;letter-spacing:2px;color:var(--coral);text-transform:uppercase;}
+section h2{font-size:clamp(22px,3.4vw,28px);margin:6px 0 6px;}
+.lede{max-width:640px;color:#57506a;margin-bottom:28px;font-size:15px;}
+
+.grid{display:grid;gap:20px;}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));}
+
+.card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 1px 0 var(--sand-deep);}
+.card.on-indigo{background:var(--indigo);}
+.card.on-sand{background:var(--sand);border:1.5px solid var(--sand-deep);box-shadow:none;}
+.card .art{display:flex;align-items:center;justify-content:center;min-height:140px;}
+.cap{margin-top:14px;font-size:13px;color:#57506a;}
+.cap b{display:block;font-family:'Quicksand',sans-serif;font-weight:600;color:var(--indigo);font-size:14px;margin-bottom:2px;}
+.card.on-indigo .cap{color:#CFC9E6;}
+.card.on-indigo .cap b{color:#fff;}
+.note{margin-top:22px;background:var(--sand-deep);border-radius:12px;padding:14px 18px;font-size:13px;color:#57506a;}
+.note b{color:var(--indigo);}
+
+/* pip sheet */
+.pip-cell{background:var(--sand);border:1.5px solid var(--sand-deep);border-radius:14px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:8px;}
+.pip-cell span{font-size:12px;font-weight:600;color:var(--indigo);font-family:'Quicksand',sans-serif;}
+
+/* journey */
+.journey{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border-radius:16px;padding:32px 24px;}
+.j-step{flex:1;min-width:130px;text-align:center;}
+.j-step .lbl{font-family:'Quicksand',sans-serif;font-weight:700;color:var(--indigo);font-size:15px;margin-top:8px;}
+.j-step .age{font-size:12px;color:#8a8199;}
+
+/* certificate */
+.cert-frame{background:#fff;border-radius:16px;padding:20px;}
+.cert-frame svg{width:100%;height:auto;display:block;border-radius:8px;}
+
+/* shirts */
+.shirt-cell{text-align:center;}
+
+footer{padding:44px 0 64px;font-size:13px;color:#8a8199;}
+footer b{color:var(--indigo);}
+
+@media (prefers-reduced-motion: no-preference){
+  .draw{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 2.2s 0.4s ease forwards;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ SVG DEFS: the brand geometry, defined once ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <!-- OPEN STAR: single line V1→V9 indigo, V9→V0 coral tip, gap V0→V1 -->
+  <g id="openstar">
+    <path d="M118.8 74.1 L176.1 75.3 L130.4 109.9 L147 164.7 L100 132 L53 164.7 L69.6 109.9 L23.9 75.3 L81.2 74.1"
+      fill="none" stroke="#3B3A6E" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M81.2 74.1 L100 20" fill="none" stroke="#FF7A59" stroke-width="11" stroke-linecap="round"/>
+  </g>
+  <g id="openstar-black">
+    <path d="M118.8 74.1 L176.1 75.3 L130.4 109.9 L147 164.7 L100 132 L53 164.7 L69.6 109.9 L23.9 75.3 L81.2 74.1"
+      fill="none" stroke="#000" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M81.2 74.1 L100 20" fill="none" stroke="#000" stroke-width="11" stroke-linecap="round"/>
+  </g>
+  <g id="openstar-white">
+    <path d="M118.8 74.1 L176.1 75.3 L130.4 109.9 L147 164.7 L100 132 L53 164.7 L69.6 109.9 L23.9 75.3 L81.2 74.1"
+      fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M81.2 74.1 L100 20" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+  </g>
+
+  <!-- STAR STATES: faint dotted full star + solid formed segments -->
+  <g id="ghost">
+    <path d="M100 20 L118.8 74.1 L176.1 75.3 L130.4 109.9 L147 164.7 L100 132 L53 164.7 L69.6 109.9 L23.9 75.3 L81.2 74.1 Z"
+      fill="none" stroke="#3B3A6E" stroke-opacity="0.22" stroke-width="7" stroke-dasharray="1 16" stroke-linecap="round"/>
+  </g>
+  <g id="state2"><use href="#ghost"/>
+    <path d="M118.8 74.1 L176.1 75.3 L130.4 109.9 L147 164.7 L100 132"
+      fill="none" stroke="#3B3A6E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g id="state3"><use href="#ghost"/>
+    <path d="M118.8 74.1 L176.1 75.3 L130.4 109.9 L147 164.7 L100 132 L53 164.7 L69.6 109.9"
+      fill="none" stroke="#3B3A6E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g id="state4"><use href="#ghost"/>
+    <path d="M118.8 74.1 L176.1 75.3 L130.4 109.9 L147 164.7 L100 132 L53 164.7 L69.6 109.9 L23.9 75.3 L81.2 74.1"
+      fill="none" stroke="#3B3A6E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g id="state5"><use href="#openstar"/></g>
+
+  <!-- PIP: rounded 4-point star, dotted fifth point upper-right -->
+  <g id="pip-body">
+    <path d="M100 40 L118.4 91.6 L170 110 L118.4 128.4 L100 180 L81.6 128.4 L30 110 L81.6 91.6 Z"
+      fill="#F6F1E7" stroke="#3B3A6E" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M132 78 L150 52 L158 82" fill="none" stroke="#FF7A59" stroke-width="6"
+      stroke-dasharray="1 11" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</defs>
+</svg>
+
+<div class="wrap">
+
+<header>
+  <div class="head-row">
+    <svg width="52" height="52" viewBox="0 0 200 200"><use href="#openstar"/></svg>
+    <h1>PROSTARS™ Design Exploration</h1>
+  </div>
+  <p class="head-meta"><b>Star Adventure · Production Concepts v1</b> · Every visual below is built from one geometry: the Open Star. Gold appears only in achievement sections. Review order follows production priority.</p>
+</header>
+
+<!-- ============ 01 LOGO ============ -->
+<section id="logo">
+  <p class="eyebrow">01 · Logo System</p>
+  <h2>The Open Star</h2>
+  <p class="lede">One continuous line. One point never closes — tipped coral, the child mid-becoming. Every lockup, badge and level mark derives from this single path, so the system stays coherent from favicon to banner.</p>
+
+  <div class="grid g2">
+    <div class="card"><div class="art">
+      <svg width="280" height="120" viewBox="0 0 560 200">
+        <use href="#openstar" transform="translate(10,10) scale(0.9)"/>
+        <text x="210" y="128" font-family="Quicksand" font-weight="700" font-size="64" letter-spacing="4" fill="#3B3A6E">PROSTARS</text>
+      </svg></div>
+      <p class="cap"><b>Primary lockup</b>Website header, banners, pamphlet. Star and wordmark baseline-aligned.</p>
+    </div>
+    <div class="card"><div class="art">
+      <svg width="150" height="150" viewBox="0 0 200 260">
+        <use href="#openstar" transform="translate(20,0) scale(0.8)"/>
+        <text x="100" y="205" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="30" letter-spacing="3" fill="#3B3A6E">PROSTARS</text>
+        <text x="100" y="228" text-anchor="middle" font-family="Inter" font-weight="600" font-size="11" letter-spacing="3" fill="#8a8199">CANTERBURY NZ</text>
+      </svg></div>
+      <p class="cap"><b>Stacked lockup</b>Square formats: social avatar, app icon, certificate header.</p>
+    </div>
+    <div class="card"><div class="art">
+      <svg width="120" height="120" viewBox="0 0 200 200"><use href="#openstar"/></svg></div>
+      <p class="cap"><b>Icon</b>Favicon and small placements — wordmark dropped, mark alone carries it.</p>
+    </div>
+    <div class="card"><div class="art">
+      <svg width="150" height="150" viewBox="0 0 220 220">
+        <circle cx="110" cy="110" r="100" fill="#3B3A6E"/>
+        <circle cx="110" cy="110" r="86" fill="none" stroke="#F6F1E7" stroke-width="2.5"/>
+        <use href="#openstar-white" transform="translate(45,26) scale(0.66)"/>
+        <text x="110" y="168" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="21" letter-spacing="2.5" fill="#F6F1E7">PROSTARS</text>
+        <text x="110" y="186" text-anchor="middle" font-family="Inter" font-weight="600" font-size="9" letter-spacing="2.5" fill="#CFC9E6">CANTERBURY NZ</text>
+      </svg></div>
+      <p class="cap"><b>Badge</b>Sleeve, cap, medal reverse. Embroidery-safe: 3 colours, no strokes under 1.5mm at 60mm diameter.</p>
+    </div>
+  </div>
+
+  <div class="grid g3" style="margin-top:20px;">
+    <div class="card"><div class="art"><svg width="100" height="100" viewBox="0 0 200 200"><use href="#openstar"/></svg></div><p class="cap"><b>Full colour</b>On Warm Sand or white.</p></div>
+    <div class="card" style="background:#fff;"><div class="art"><svg width="100" height="100" viewBox="0 0 200 200"><use href="#openstar-black"/></svg></div><p class="cap"><b>One-colour black</b>Home-printed certificates, rubber stamps.</p></div>
+    <div class="card on-indigo"><div class="art"><svg width="100" height="100" viewBox="0 0 200 200"><use href="#openstar-white"/></svg></div><p class="cap"><b>White reversed</b>Dark garments and dark grounds.</p></div>
+  </div>
+  <p class="note"><b>Rules:</b> never close the open point · never rotate · no gradients, glows or shadows · gold never behind or inside the logo.</p>
+</section>
+
+<!-- ============ 02 PIP ============ -->
+<section id="pip">
+  <p class="eyebrow">02 · Mascot Sheet</p>
+  <h2>Pip — still becoming</h2>
+  <p class="lede">A young star who hasn't grown their last point: the dotted coral point is Pip's whole story. Flat duotone, no gradients, three shapes maximum per expression. Pip appears on stickers, certificates and medals — never as the brand face.</p>
+
+  <div class="grid g3">
+    <div class="pip-cell"><svg width="120" height="130" viewBox="0 0 200 220">
+      <use href="#pip-body"/>
+      <circle cx="88" cy="104" r="5.5" fill="#3B3A6E"/><circle cx="114" cy="104" r="5.5" fill="#3B3A6E"/>
+      <path d="M91 122 Q101 131 111 122" fill="none" stroke="#3B3A6E" stroke-width="5" stroke-linecap="round"/>
+      <path d="M38 96 Q22 82 26 66" fill="none" stroke="#3B3A6E" stroke-width="8" stroke-linecap="round"/>
+    </svg><span>Welcoming</span></div>
+
+    <div class="pip-cell"><svg width="120" height="130" viewBox="0 0 200 220">
+      <use href="#pip-body"/>
+      <path d="M82 104 Q88 98 94 104" fill="none" stroke="#3B3A6E" stroke-width="5" stroke-linecap="round"/>
+      <path d="M108 104 Q114 98 120 104" fill="none" stroke="#3B3A6E" stroke-width="5" stroke-linecap="round"/>
+      <path d="M91 122 Q101 131 111 122" fill="none" stroke="#3B3A6E" stroke-width="5" stroke-linecap="round"/>
+      <path d="M166 100 Q182 92 180 76" fill="none" stroke="#3B3A6E" stroke-width="8" stroke-linecap="round"/>
+    </svg><span>Encouraging</span></div>
+
+    <div class="pip-cell"><svg width="120" height="130" viewBox="0 0 200 220">
+      <g transform="rotate(-8 100 110)"><use href="#pip-body"/></g>
+      <circle cx="86" cy="100" r="5.5" fill="#3B3A6E"/><circle cx="112" cy="98" r="5.5" fill="#3B3A6E"/>
+      <ellipse cx="99" cy="120" rx="8" ry="9" fill="#3B3A6E"/>
+      <circle cx="46" cy="52" r="4" fill="#FF7A59"/><circle cx="164" cy="44" r="4" fill="#4CAF7D"/><circle cx="176" cy="150" r="4" fill="#FF7A59"/>
+    </svg><span>Celebrating</span></div>
+
+    <div class="pip-cell"><svg width="120" height="130" viewBox="0 0 200 220">
+      <use href="#pip-body"/>
+      <path d="M82 102 L94 102" stroke="#3B3A6E" stroke-width="5" stroke-linecap="round"/>
+      <path d="M108 102 L120 102" stroke="#3B3A6E" stroke-width="5" stroke-linecap="round"/>
+      <path d="M96 124 L108 124" stroke="#3B3A6E" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="112" cy="130" r="3.5" fill="#FF7A59"/>
+    </svg><span>Concentrating</span></div>
+
+    <div class="pip-cell"><svg width="120" height="130" viewBox="0 0 200 220">
+      <use href="#pip-body"/>
+      <path d="M84 106 Q88 110 92 106" fill="none" stroke="#3B3A6E" stroke-width="5" stroke-linecap="round"/>
+      <path d="M110 106 Q114 110 118 106" fill="none" stroke="#3B3A6E" stroke-width="5" stroke-linecap="round"/>
+      <path d="M94 124 Q101 128 108 124" fill="none" stroke="#3B3A6E" stroke-width="5" stroke-linecap="round"/>
+    </svg><span>It's okay</span></div>
+
+    <div class="pip-cell"><svg width="120" height="130" viewBox="0 0 200 220">
+      <use href="#pip-body"/>
+      <path d="M82 100 Q88 94 94 100" fill="none" stroke="#3B3A6E" stroke-width="5" stroke-linecap="round"/>
+      <path d="M108 100 Q114 94 120 100" fill="none" stroke="#3B3A6E" stroke-width="5" stroke-linecap="round"/>
+      <path d="M89 120 Q101 132 113 120" fill="none" stroke="#3B3A6E" stroke-width="5" stroke-linecap="round"/>
+      <path d="M34 100 Q20 92 22 78" fill="none" stroke="#3B3A6E" stroke-width="8" stroke-linecap="round"/>
+      <path d="M166 100 Q180 92 178 78" fill="none" stroke="#3B3A6E" stroke-width="8" stroke-linecap="round"/>
+    </svg><span>Proud of a friend</span></div>
+  </div>
+  <p class="note"><b>Reproduction:</b> minimum size 20mm — below that, drop the face and use silhouette only. The dotted fifth point must survive every reproduction; if a print method loses it, the asset fails review.</p>
+</section>
+
+<!-- ============ 03 STAR JOURNEY ============ -->
+<section id="journey">
+  <p class="eyebrow">03 · Star Journey Graphics</p>
+  <h2>The star forms as the child grows</h2>
+  <p class="lede">Level marks, not logos. The dotted ghost shows what's coming — a child can point at their own star and see the next point waiting. Even PROSTAR keeps the coral open tip: the star never fully closes.</p>
+  <div class="journey">
+    <div class="j-step"><svg width="110" height="110" viewBox="0 0 200 200"><use href="#state2"/></svg><div class="lbl">Little Star</div><div class="age">Age 3</div></div>
+    <div class="j-step"><svg width="110" height="110" viewBox="0 0 200 200"><use href="#state3"/></svg><div class="lbl">Growing Star</div><div class="age">Age 4–5</div></div>
+    <div class="j-step"><svg width="110" height="110" viewBox="0 0 200 200"><use href="#state4"/></svg><div class="lbl">Bright Star</div><div class="age">Age 6–7</div></div>
+    <div class="j-step"><svg width="110" height="110" viewBox="0 0 200 200"><use href="#state5"/></svg><div class="lbl">PROSTAR</div><div class="age">Age 8</div></div>
+  </div>
+  <p class="note"><b>Used on:</b> medals, certificates, sticker chart, website "How children grow". Never used as the company mark.</p>
+</section>
+
+<!-- ============ 04 MEDALS ============ -->
+<section id="medals">
+  <p class="eyebrow">04 · Medal Designs — Week 8</p>
+  <h2>The earned moment</h2>
+  <p class="lede">The one place gold leads. Flat design survives both production paths: laminated print-and-cut now, pressed metal later. Each level's medal carries its own star-state; Pip sits at the base, cheering — the medal is the child's, Pip is the witness.</p>
+  <div class="grid g4">
+    <!-- medal template x4 -->
+    <div class="card on-sand"><div class="art">
+      <svg width="150" height="168" viewBox="0 0 220 246">
+        <rect x="98" y="0" width="24" height="30" rx="6" fill="#3B3A6E"/><circle cx="110" cy="14" r="5" fill="#F6F1E7"/>
+        <circle cx="110" cy="136" r="104" fill="#F4B740"/>
+        <circle cx="110" cy="136" r="104" fill="none" stroke="#3B3A6E" stroke-width="9"/>
+        <circle cx="110" cy="136" r="84" fill="none" stroke="#3B3A6E" stroke-width="2.5" stroke-dasharray="1 10" stroke-linecap="round"/>
+        <use href="#state2" transform="translate(48,52) scale(0.62)"/>
+        <use href="#pip-body" transform="translate(78,166) scale(0.31)"/>
+        <text x="110" y="222" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="15" letter-spacing="1.5" fill="#3B3A6E">LITTLE STAR</text>
+      </svg></div>
+      <p class="cap"><b>Little Star Medal</b>Age 3 · two points formed.</p>
+    </div>
+    <div class="card on-sand"><div class="art">
+      <svg width="150" height="168" viewBox="0 0 220 246">
+        <rect x="98" y="0" width="24" height="30" rx="6" fill="#3B3A6E"/><circle cx="110" cy="14" r="5" fill="#F6F1E7"/>
+        <circle cx="110" cy="136" r="104" fill="#F4B740"/>
+        <circle cx="110" cy="136" r="104" fill="none" stroke="#3B3A6E" stroke-width="9"/>
+        <circle cx="110" cy="136" r="84" fill="none" stroke="#3B3A6E" stroke-width="2.5" stroke-dasharray="1 10" stroke-linecap="round"/>
+        <use href="#state3" transform="translate(48,52) scale(0.62)"/>
+        <use href="#pip-body" transform="translate(78,166) scale(0.31)"/>
+        <text x="110" y="222" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="15" letter-spacing="1.5" fill="#3B3A6E">GROWING STAR</text>
+      </svg></div>
+      <p class="cap"><b>Growing Star Medal</b>Age 4–5 · three points.</p>
+    </div>
+    <div class="card on-sand"><div class="art">
+      <svg width="150" height="168" viewBox="0 0 220 246">
+        <rect x="98" y="0" width="24" height="30" rx="6" fill="#3B3A6E"/><circle cx="110" cy="14" r="5" fill="#F6F1E7"/>
+        <circle cx="110" cy="136" r="104" fill="#F4B740"/>
+        <circle cx="110" cy="136" r="104" fill="none" stroke="#3B3A6E" stroke-width="9"/>
+        <circle cx="110" cy="136" r="84" fill="none" stroke="#3B3A6E" stroke-width="2.5" stroke-dasharray="1 10" stroke-linecap="round"/>
+        <use href="#state4" transform="translate(48,52) scale(0.62)"/>
+        <use href="#pip-body" transform="translate(78,166) scale(0.31)"/>
+        <text x="110" y="222" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="15" letter-spacing="1.5" fill="#3B3A6E">BRIGHT STAR</text>
+      </svg></div>
+      <p class="cap"><b>Bright Star Medal</b>Age 6–7 · four points.</p>
+    </div>
+    <div class="card on-sand"><div class="art">
+      <svg width="150" height="168" viewBox="0 0 220 246">
+        <rect x="98" y="0" width="24" height="30" rx="6" fill="#3B3A6E"/><circle cx="110" cy="14" r="5" fill="#F6F1E7"/>
+        <circle cx="110" cy="136" r="104" fill="#F4B740"/>
+        <circle cx="110" cy="136" r="104" fill="none" stroke="#3B3A6E" stroke-width="9"/>
+        <circle cx="110" cy="136" r="84" fill="none" stroke="#3B3A6E" stroke-width="2.5" stroke-dasharray="1 10" stroke-linecap="round"/>
+        <use href="#state5" transform="translate(48,52) scale(0.62)"/>
+        <use href="#pip-body" transform="translate(78,166) scale(0.31)"/>
+        <text x="110" y="222" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="15" letter-spacing="1.5" fill="#3B3A6E">PROSTAR</text>
+      </svg></div>
+      <p class="cap"><b>PROSTAR Medal</b>Age 8 · five points, tip still open.</p>
+    </div>
+  </div>
+  <p class="note"><b>Production:</b> print at 80mm diameter minimum for clean scissor-cutting · laminate 125-micron · single 6mm ribbon hole · pressed-metal path uses identical linework, gold enamel fill, no halftones.</p>
+</section>
+
+<!-- ============ 05 CERTIFICATES ============ -->
+<section id="certs">
+  <p class="eyebrow">05 · Certificate Designs</p>
+  <h2>The fridge test</h2>
+  <p class="lede">Name legible from two metres. One specific sentence about what the child actually did — never vague praise. Signed "Coach", never a personal name. Warm Sand ground so a home printer only has to print the ink, not the paper colour.</p>
+
+  <div class="grid g2">
+    <div class="cert-frame">
+      <svg viewBox="0 0 840 594" role="img" aria-label="PROSTAR Graduation certificate">
+        <rect width="840" height="594" fill="#F6F1E7"/>
+        <rect x="26" y="26" width="788" height="542" fill="none" stroke="#3B3A6E" stroke-width="3" stroke-dasharray="1 14" stroke-linecap="round" rx="18"/>
+        <circle cx="90" cy="90" r="3" fill="#3B3A6E" opacity="0.3"/><circle cx="750" cy="80" r="3" fill="#3B3A6E" opacity="0.3"/><circle cx="770" cy="500" r="3" fill="#3B3A6E" opacity="0.3"/><circle cx="80" cy="510" r="3" fill="#3B3A6E" opacity="0.3"/>
+        <use href="#state5" transform="translate(360,44) scale(0.62)"/>
+        <path d="M403 62 l6 0 M400 78 l12 0" stroke="#F4B740" stroke-width="0" />
+        <circle cx="420" cy="60" r="0" fill="#F4B740"/>
+        <text x="420" y="205" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="34" letter-spacing="4" fill="#3B3A6E">PROSTAR GRADUATION</text>
+        <text x="420" y="238" text-anchor="middle" font-family="Inter" font-size="15" fill="#57506a">Every star starts somewhere. Yours is shining.</text>
+        <text x="420" y="330" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="58" fill="#2B2233">Liam</text>
+        <line x1="250" y1="352" x2="590" y2="352" stroke="#F4B740" stroke-width="4" stroke-linecap="round"/>
+        <text x="420" y="405" text-anchor="middle" font-family="Inter" font-size="16" fill="#2B2233">You mentored Ari for five weeks and taught the balance move</text>
+        <text x="420" y="428" text-anchor="middle" font-family="Inter" font-size="16" fill="#2B2233">to the whole class. That's what a PROSTAR does.</text>
+        <use href="#pip-body" transform="translate(66,420) scale(0.55)"/>
+        <text x="620" y="510" text-anchor="middle" font-family="Inter" font-size="13" fill="#57506a">Signed</text>
+        <line x1="530" y1="540" x2="710" y2="540" stroke="#2B2233" stroke-width="1.5"/>
+        <text x="620" y="560" text-anchor="middle" font-family="Quicksand" font-weight="600" font-size="14" fill="#3B3A6E">your PROSTARS coach</text>
+        <text x="150" y="556" font-family="Inter" font-size="11" fill="#8a8199">PROSTARS™ · Canterbury NZ</text>
+      </svg>
+    </div>
+    <div class="cert-frame">
+      <svg viewBox="0 0 840 594" role="img" aria-label="Bravery Award certificate">
+        <rect width="840" height="594" fill="#F6F1E7"/>
+        <rect x="26" y="26" width="788" height="542" fill="none" stroke="#3B3A6E" stroke-width="3" stroke-dasharray="1 14" stroke-linecap="round" rx="18"/>
+        <use href="#state3" transform="translate(360,44) scale(0.62)"/>
+        <text x="420" y="205" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="34" letter-spacing="4" fill="#3B3A6E">BRAVERY AWARD</text>
+        <text x="420" y="238" text-anchor="middle" font-family="Inter" font-size="15" fill="#57506a">Brave tries count.</text>
+        <text x="420" y="330" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="58" fill="#2B2233">Mia</text>
+        <line x1="250" y1="352" x2="590" y2="352" stroke="#F4B740" stroke-width="4" stroke-linecap="round"/>
+        <text x="420" y="405" text-anchor="middle" font-family="Inter" font-size="16" fill="#2B2233">You chose the wobbly bridge three weeks in a row</text>
+        <text x="420" y="428" text-anchor="middle" font-family="Inter" font-size="16" fill="#2B2233">until you crossed it on your own.</text>
+        <use href="#pip-body" transform="translate(66,420) scale(0.55)"/>
+        <text x="620" y="510" text-anchor="middle" font-family="Inter" font-size="13" fill="#57506a">Signed</text>
+        <line x1="530" y1="540" x2="710" y2="540" stroke="#2B2233" stroke-width="1.5"/>
+        <text x="620" y="560" text-anchor="middle" font-family="Quicksand" font-weight="600" font-size="14" fill="#3B3A6E">your PROSTARS coach</text>
+        <text x="150" y="556" font-family="Inter" font-size="11" fill="#8a8199">PROSTARS™ · Canterbury NZ</text>
+      </svg>
+    </div>
+  </div>
+  <p class="note"><b>Production:</b> A4 landscape · gold rule under the name is the single gold element · one-colour black variant swaps gold→black for home printing · the praise line is written per child by Coach, template locks position and length (two lines max).</p>
+</section>
+
+<!-- ============ 06 T-SHIRTS ============ -->
+<section id="shirts">
+  <p class="eyebrow">06 · T-Shirt Designs</p>
+  <h2>Calm on the outside, earned on the back</h2>
+  <p class="lede">No sports-club stripes, no loud numbering. The child shirt is sand and quiet; the graduation shirt is scarce on purpose — indigo, badge front, message back, earned only at PROSTAR level.</p>
+  <div class="grid g3">
+    <div class="card shirt-cell"><div class="art">
+      <svg width="180" height="170" viewBox="0 0 300 280">
+        <path d="M96 30 L60 48 L20 96 L58 128 L74 106 L74 250 Q150 262 226 250 L226 106 L242 128 L280 96 L240 48 L204 30 Q178 52 150 52 Q122 52 96 30 Z" fill="#F6F1E7" stroke="#D9D0BE" stroke-width="3"/>
+        <use href="#openstar" transform="translate(122,84) scale(0.29)"/>
+        <text x="150" y="158" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="15" letter-spacing="2" fill="#3B3A6E">PROSTARS</text>
+      </svg></div>
+      <p class="cap"><b>Child shirt — front</b>Warm Sand base, full-colour chest logo, badge on left sleeve.</p>
+    </div>
+    <div class="card shirt-cell on-indigo"><div class="art">
+      <svg width="180" height="170" viewBox="0 0 300 280">
+        <path d="M96 30 L60 48 L20 96 L58 128 L74 106 L74 250 Q150 262 226 250 L226 106 L242 128 L280 96 L240 48 L204 30 Q178 52 150 52 Q122 52 96 30 Z" fill="#3B3A6E" stroke="#2C2B54" stroke-width="3"/>
+        <use href="#openstar-white" transform="translate(122,84) scale(0.29)"/>
+        <text x="150" y="158" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="15" letter-spacing="2" fill="#F6F1E7">COACH</text>
+      </svg></div>
+      <p class="cap"><b>Coach shirt — front</b>White reversed logo. Back: "COACH" large with small Open Star.</p>
+    </div>
+    <div class="card shirt-cell on-indigo"><div class="art">
+      <svg width="180" height="170" viewBox="0 0 300 280">
+        <path d="M96 30 L60 48 L20 96 L58 128 L74 106 L74 250 Q150 262 226 250 L226 106 L242 128 L280 96 L240 48 L204 30 Q178 52 150 52 Q122 52 96 30 Z" fill="#3B3A6E" stroke="#2C2B54" stroke-width="3"/>
+        <text x="150" y="110" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="17" letter-spacing="1" fill="#F6F1E7">EVERY STAR</text>
+        <text x="150" y="134" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="17" letter-spacing="1" fill="#F6F1E7">STARTS SOMEWHERE.</text>
+        <use href="#openstar-white" transform="translate(128,150) scale(0.22)"/>
+      </svg></div>
+      <p class="cap"><b>Graduation shirt — back</b>Front carries the badge. PROSTAR level only — scarcity is the point.</p>
+    </div>
+  </div>
+  <p class="note"><b>Production:</b> screen-print or heat transfer · chest logo 90mm wide (medium size) · no strokes below transfer resolution · white reversed variant mandatory for all indigo garments · cap and hoodie use the embroidery badge (3 threads: indigo, sand, coral).</p>
+</section>
+
+<!-- ============ 07 BROCHURE ============ -->
+<section id="brochure">
+  <p class="eyebrow">07 · Parent Brochure</p>
+  <h2>A communication piece, not a corporate brochure</h2>
+  <p class="lede">A5, four pages. The cover earns trust with calm; the inside earns it with specifics. Tone rules apply hard: short sentences, second person, concrete examples.</p>
+  <div class="grid g2">
+    <div class="card on-sand"><div class="art">
+      <svg width="230" height="320" viewBox="0 0 420 594">
+        <rect width="420" height="594" fill="#F6F1E7" stroke="#D9D0BE" stroke-width="2"/>
+        <circle cx="70" cy="80" r="3" fill="#3B3A6E" opacity="0.25"/><circle cx="360" cy="120" r="3" fill="#3B3A6E" opacity="0.25"/><circle cx="330" cy="500" r="3" fill="#3B3A6E" opacity="0.25"/><circle cx="60" cy="470" r="3" fill="#3B3A6E" opacity="0.25"/>
+        <path d="M70 80 L360 120 M360 120 L330 500" stroke="#3B3A6E" stroke-width="1" opacity="0.12"/>
+        <use href="#openstar" transform="translate(120,140) scale(0.9)"/>
+        <text x="210" y="380" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="40" letter-spacing="3" fill="#3B3A6E">PROSTARS</text>
+        <text x="210" y="420" text-anchor="middle" font-family="Inter" font-size="16" fill="#57506a">Every Star Starts Somewhere.</text>
+        <text x="210" y="540" text-anchor="middle" font-family="Inter" font-weight="600" font-size="12" letter-spacing="2" fill="#8a8199">CANTERBURY NZ · AGES 3–8</text>
+      </svg></div>
+      <p class="cap"><b>Cover</b>Large lockup, sparse constellation motif, nothing else. Calm is the differentiator.</p>
+    </div>
+    <div class="card"><div class="art">
+      <svg width="230" height="320" viewBox="0 0 420 594">
+        <rect width="420" height="594" fill="#fff"/>
+        <text x="40" y="70" font-family="Quicksand" font-weight="700" font-size="24" fill="#3B3A6E">What you'll actually see</text>
+        <text x="40" y="120" font-family="Inter" font-size="14" fill="#2B2233">"She waited her turn three times today."</text>
+        <text x="40" y="142" font-family="Inter" font-size="13" fill="#57506a">That's how we talk about your child —</text>
+        <text x="40" y="160" font-family="Inter" font-size="13" fill="#57506a">specifics, not vague praise.</text>
+        <g transform="translate(40,200)">
+          <circle cx="8" cy="8" r="5" fill="#4CAF7D"/><text x="26" y="13" font-family="Inter" font-size="13" fill="#2B2233">A session structure kids learn by heart</text>
+          <circle cx="8" cy="44" r="5" fill="#4CAF7D"/><text x="26" y="49" font-family="Inter" font-size="13" fill="#2B2233">Brave tries celebrated like successes</text>
+          <circle cx="8" cy="80" r="5" fill="#4CAF7D"/><text x="26" y="85" font-family="Inter" font-size="13" fill="#2B2233">No leaderboards. Ever.</text>
+        </g>
+        <rect x="40" y="330" width="340" height="120" rx="14" fill="#F6F1E7"/>
+        <text x="60" y="368" font-family="Quicksand" font-weight="700" font-size="16" fill="#3B3A6E">Arrive → Move → Try →</text>
+        <text x="60" y="392" font-family="Quicksand" font-weight="700" font-size="16" fill="#3B3A6E">Together → Reflect → Shine</text>
+        <text x="60" y="424" font-family="Inter" font-size="12" fill="#57506a">The same arc, every session. Safety first, bravery inside it.</text>
+        <rect x="40" y="490" width="200" height="48" rx="24" fill="#FF7A59"/>
+        <text x="140" y="520" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="16" fill="#fff">Book a free trial</text>
+      </svg></div>
+      <p class="cap"><b>Inside spread (p2–3 concept)</b>Specific claims + the Method arc. Coral appears once, on the action.</p>
+    </div>
+  </div>
+  <p class="note"><b>Production:</b> A5 4pp, 300gsm cover / 170gsm inside, uncoated stock (matches the Warm Sand calm — gloss kills it) · print CMYK, indigo = C78 M76 Y20 K5 approx, run a proof before the full batch.</p>
+</section>
+
+<!-- ============ 08 WEBSITE ============ -->
+<section id="web">
+  <p class="eyebrow">08 · Website Visual Mockup</p>
+  <h2>Homepage — hero and journey band</h2>
+  <p class="lede">The hero slot is reserved for a real photograph of a real Canterbury child — marked honestly below rather than faked with generated children. The layout, type system and journey band are final-intent.</p>
+  <div class="card" style="padding:0;overflow:hidden;">
+    <svg viewBox="0 0 1000 760" style="display:block;width:100%;height:auto;">
+      <rect width="1000" height="760" fill="#F6F1E7"/>
+      <!-- nav -->
+      <rect width="1000" height="72" fill="#F6F1E7"/>
+      <use href="#openstar" transform="translate(36,16) scale(0.2)"/>
+      <text x="88" y="46" font-family="Quicksand" font-weight="700" font-size="20" letter-spacing="2" fill="#3B3A6E">PROSTARS</text>
+      <text x="640" y="45" font-family="Inter" font-weight="500" font-size="14" fill="#57506a">Programme</text>
+      <text x="740" y="45" font-family="Inter" font-weight="500" font-size="14" fill="#57506a">Levels</text>
+      <rect x="820" y="22" width="140" height="36" rx="18" fill="#FF7A59"/>
+      <text x="890" y="45" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="14" fill="#fff">Book a trial</text>
+      <!-- hero -->
+      <rect x="0" y="72" width="1000" height="400" fill="#3B3A6E"/>
+      <rect x="560" y="120" width="380" height="300" rx="16" fill="#2F2E5A" stroke="#4CAF7D" stroke-width="2" stroke-dasharray="8 8"/>
+      <text x="750" y="258" text-anchor="middle" font-family="Inter" font-weight="600" font-size="15" fill="#9BD8B6">REAL PHOTO SLOT</text>
+      <text x="750" y="284" text-anchor="middle" font-family="Inter" font-size="12" fill="#CFC9E6">Canterbury child, candid, natural light</text>
+      <text x="750" y="302" text-anchor="middle" font-family="Inter" font-size="12" fill="#CFC9E6">(consent signed before publication)</text>
+      <circle cx="120" cy="130" r="2.5" fill="#F6F1E7" opacity="0.5"/><circle cx="480" cy="110" r="2.5" fill="#F6F1E7" opacity="0.4"/><circle cx="300" cy="440" r="2.5" fill="#F6F1E7" opacity="0.4"/>
+      <text x="64" y="220" font-family="Quicksand" font-weight="700" font-size="46" fill="#F6F1E7">Every Star</text>
+      <text x="64" y="272" font-family="Quicksand" font-weight="700" font-size="46" fill="#F6F1E7">Starts Somewhere.</text>
+      <text x="64" y="318" font-family="Inter" font-size="17" fill="#CFC9E6">Confidence, courage and belonging for</text>
+      <text x="64" y="342" font-family="Inter" font-size="17" fill="#CFC9E6">Canterbury kids — built through movement and play.</text>
+      <rect x="64" y="374" width="190" height="48" rx="24" fill="#FF7A59"/>
+      <text x="159" y="404" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="16" fill="#fff">Book a free trial</text>
+      <text x="64" y="452" font-family="Inter" font-size="13" fill="#9C95B8">Led by a qualified teacher · Ages 3–8 · Canterbury NZ</text>
+      <!-- journey band -->
+      <text x="500" y="540" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="28" fill="#3B3A6E">How children grow</text>
+      <use href="#state2" transform="translate(120,565) scale(0.55)"/>
+      <use href="#state3" transform="translate(340,565) scale(0.55)"/>
+      <use href="#state4" transform="translate(560,565) scale(0.55)"/>
+      <use href="#state5" transform="translate(780,565) scale(0.55)"/>
+      <text x="175" y="700" text-anchor="middle" font-family="Quicksand" font-weight="600" font-size="15" fill="#3B3A6E">Little Star · 3</text>
+      <text x="395" y="700" text-anchor="middle" font-family="Quicksand" font-weight="600" font-size="15" fill="#3B3A6E">Growing Star · 4–5</text>
+      <text x="615" y="700" text-anchor="middle" font-family="Quicksand" font-weight="600" font-size="15" fill="#3B3A6E">Bright Star · 6–7</text>
+      <text x="835" y="700" text-anchor="middle" font-family="Quicksand" font-weight="600" font-size="15" fill="#3B3A6E">PROSTAR · 8</text>
+      <text x="500" y="738" text-anchor="middle" font-family="Inter" font-size="13" fill="#8a8199">The star never fully closes. Neither does growing.</text>
+    </svg>
+  </div>
+  <p class="note"><b>Rule held:</b> zero gold on the homepage — gold first appears on the achievement-ceremony band lower on the page. Coral appears exactly twice above the fold: the open point and the CTA.</p>
+</section>
+
+<footer>
+  <b>PROSTARS™ Design Exploration v1</b> · Star Adventure world · All geometry derived from the Open Star master path · No founder name appears on any asset · Gold restricted to sections 04–05 as required.
+</footer>
+
+</div>
+</body>
+</html>
